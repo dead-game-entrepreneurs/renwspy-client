@@ -41,8 +41,8 @@ body:
   - type: dropdown
     id: dll-name
     attributes:
-      label: OpenSpy DLL Name
-      description: How the OpenSpy DLL was loaded.
+      label: renwspy DLL Name
+      description: How the renwspy DLL was loaded.
       multiple: false
       options:
         - dinput.dll
@@ -54,8 +54,8 @@ body:
   - type: input
     id: dll-version
     attributes:
-      label: OpenSpy DLL Version
-      description: The release version of the OpenSpy DLL.
+      label: renwspy DLL Version
+      description: The release version of the renwspy DLL.
       placeholder: ex. v1.0.44
     validations:
       required: true

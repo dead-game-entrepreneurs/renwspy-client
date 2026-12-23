@@ -1,14 +1,16 @@
-## openspy-client
+## renwspy-client
 
-**openspy-client** is a universal modification for old PC games to replace the now-defunct GameSpy Arcade service with an open-source alternative.
+**renwspy-client** is a universal modification for old PC games to replace the now-defunct GameSpy Arcade service with [renwspy](https://github.com/dead-game-entrepreneurs/renwspy), an open-source revival server.
 
 This allows the multiplayer feature of those games to be used again.
 
-The **openspy-client** module is unobtrusive, meaning no game files need to be altered. It is loaded into the game's memory and redirects the requests from GameSpy to OpenSpy on the fly. It is very light and does not carry any performance penalty.
+renwspy-client is a fork of [anzz1/openspy-client](https://github.com/anzz1/openspy-client), written by [anzz1](https://github.com/anzz1) for the [OpenSpy](https://github.com/openspy) project. OpenSpy's servers went offline in December 2026; this fork sends games to **renwspy.com** instead. See [Credits](#credits).
+
+The **renwspy-client** module is unobtrusive, meaning no game files need to be altered. It is loaded into the game's memory and redirects the requests from GameSpy to renwspy on the fly. It is very light and does not carry any performance penalty.
 
 In this early stage, only a few games are listed as supported. However, due to the generic implementation, many games should be already supported.
 
-Help us by [reporting the games you found working](https://github.com/anzz1/openspy-client/issues/new?labels=working+game&template=report-working-game.yml&title=%5Bworking-game%5D+GAME+NAME) so we can add them to the list, and [reporting the ones which don't](https://github.com/anzz1/openspy-client/issues/new?labels=game+request&template=request-for-game-support.yml&title=%5Bgame-request%5D+GAME+NAME) so we can work on adding the support.
+Help us by [reporting the games you found working](https://github.com/dead-game-entrepreneurs/renwspy-client/issues/new?labels=working+game&template=report-working-game.yml&title=%5Bworking-game%5D+GAME+NAME) so we can add them to the list, and [reporting the ones which don't](https://github.com/dead-game-entrepreneurs/renwspy-client/issues/new?labels=game+request&template=request-for-game-support.yml&title=%5Bgame-request%5D+GAME+NAME) so we can work on adding the support.
 
 The goal is to eventually support 100% of GameSpy Arcade titles.
 
@@ -16,16 +18,16 @@ Compatible with Windows XP / Vista / 7 / 8 / 8.1 / 10 / 11 and Server 2003 / 200
 
 ## How to install
 
-1. Download the [latest release](https://github.com/anzz1/openspy-client/releases/latest/download/openspy.zip).
+1. Download the [latest release](https://github.com/dead-game-entrepreneurs/renwspy-client/releases/latest/download/renwspy.zip).
 
 2. Install:
     1. For 32-bit games:
-        1. Extract the `openspy.x86.dll` file to the game folder, next to the game executable.  
-        2. Rename the `openspy.x86.dll` to the name listed in the [supported games list](#supported-games-list).
+        1. Extract the `renwspy.x86.dll` file to the game folder, next to the game executable.  
+        2. Rename the `renwspy.x86.dll` to the name listed in the [supported games list](#supported-games-list).
 
     2. For 64-bit games:
-        1. Extract the `openspy.x64.dll` file to the game folder, next to the game executable.  
-        2. Rename the `openspy.x64.dll` to the name listed in the [supported games list](#supported-games-list).
+        1. Extract the `renwspy.x64.dll` file to the game folder, next to the game executable.  
+        2. Rename the `renwspy.x64.dll` to the name listed in the [supported games list](#supported-games-list).
 
 3. Play!
 
@@ -36,6 +38,8 @@ If the game requires an account to play, you can create one in-game.
 Please note that the GameSpy protocol is old and does not meet modern password encryption security standards, so **do not** use a password which you have used elsewhere.
 
 ## Supported games list
+
+The configuration files linked for the Unreal engine games, Heretic II and Postal 2 come from the original openspy-client and were written for OpenSpy. If one names `openspy.net`, change it to `renwspy.com`.
 
 | Game | Compatibility | DLL<br>(x86, 32-bit) | DLL<br>(x64, 64-bit) | Notes |
 | --- | :-: | :-: | :-: | --- |
@@ -131,7 +135,7 @@ Please note that the GameSpy protocol is old and does not meet modern password e
 | Worms 4: Mayhem | <picture><img src="./.github/img/disc.png" title="Retail" alt="(Retail)" /></picture> | `dinput8.dll` | n/a | <sub><sup>[1]</sup> Requires latest [v1.01 update](https://taco.cab/files/games/w4m/WormsMayhemPATCHv1.01.zip)<br><sup>[2]</sup> Requires [No-CD patch](https://taco.cab/files/games/w4m/W4M.Euro.v1.01.3013.NoDRM.zip) to remove StarForce (V3) protection</sub> |
 | Worms 4: Mayhem Online Demo | <picture><img src="./.github/img/disc.png" title="Retail" alt="(Retail)" /></picture> | `dinput8.dll` | n/a | <sub><sup>[1]</sup> [Free download](https://taco.cab/files/games/w4m/worms_4_multi_demo.zip)</sub> |
 | X-Men Legends II | <picture><img src="./.github/img/disc.png" title="Retail" alt="(Retail)" /></picture> | `dinput.dll` | n/a | <sub><sup>[1]</sup> Requires [No-CD patch](https://taco.cab/files/games/xml2/X-Men.Legends.II.v1.0.NoCD.zip) to remove SafeDisc (V4) protection</sub> |
-| [report supported game](https://github.com/anzz1/openspy-client/issues/new?assignees=&labels=working+game&projects=&template=report-working-game.yml&title=%5Bworking-game%5D+GAME+NAME) |
+| [report supported game](https://github.com/dead-game-entrepreneurs/renwspy-client/issues/new?assignees=&labels=working+game&projects=&template=report-working-game.yml&title=%5Bworking-game%5D+GAME+NAME) |
 
 ## Unsupported games list
 | Game | Status |
@@ -147,12 +151,12 @@ Please note that the GameSpy protocol is old and does not meet modern password e
 | Soldier of Fortune 2: Double Helix | not working |
 | Star Wars: Empire at War | not working |
 | Test Drive Unlimited | not working |
-| [report unsupported game](https://github.com/anzz1/openspy-client/issues/new?labels=game+request&template=request-for-game-support.yml&title=%5Bgame-request%5D+GAME+NAME) |
+| [report unsupported game](https://github.com/dead-game-entrepreneurs/renwspy-client/issues/new?labels=game+request&template=request-for-game-support.yml&title=%5Bgame-request%5D+GAME+NAME) |
 
 ## Remarks
-To uninstall, simply delete the renamed `openspy.dll` file from the game directory.
+To uninstall, simply delete the renamed `renwspy.x86.dll` / `renwspy.x64.dll` file from the game directory.
 
-If a game is not listed, you can try renaming it as the different variations **openspy-client** currently supports: 
+If a game is not listed, you can try renaming it as the different variations **renwspy-client** currently supports: 
 - `dinput.dll`
 - `dinput8.dll`
 - `dsound.dll`
@@ -161,22 +165,14 @@ If a game is not listed, you can try renaming it as the different variations **o
 
 Please report back with your findings to help us add to the [supported games list](#supported-games-list).
 
-Generally, it does not matter how the **openspy-client** module is loaded into the game. This means that in addition to the DLL variations supported, you can also use any other method to load the module into the game.
+Generally, it does not matter how the **renwspy-client** module is loaded into the game. This means that in addition to the DLL variations supported, you can also use any other method to load the module into the game.
 
-For example, if you use an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) to load mods like [Widescreen Fix](https://thirteenag.github.io/wfp) for your game, you can simply rename the OpenSpy module to `openspy.asi` and place it next to the `WideScreenFix.asi` and it will be loaded that way.
+For example, if you use an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) to load mods like [Widescreen Fix](https://thirteenag.github.io/wfp) for your game, you can simply rename the renwspy module to `renwspy.asi` and place it next to the `WideScreenFix.asi` and it will be loaded that way.
 
 
 ---
 
-🌎 [Web](https://openspy.net/)
+## Credits
 
-<img alt="Discord" src="https://user-images.githubusercontent.com/13628128/226210682-c9044ed1-e4d9-431c-b085-1d684a9f9942.png" height="20">&nbsp;[Discord](http://discord.gg/sMaWdbt)
-
-This component is a part of the [OpenSpy](https://openspy.net/) project:
-
-- [openspy-core](https://github.com/openspy/openspy-core)
-- [openspy-web-backend](https://github.com/openspy/openspy-web-backend)
-- [openspy-natneg-helper](https://github.com/openspy/natneg-helper)
-- [openspy-discord-bot](https://github.com/openspy/openspy-discord-bot)
-- openspy-client
-
+- **[anzz1](https://github.com/anzz1)** wrote openspy-client: the DLL loader, the generic GameSpy redirect and every per-game patch in this repository. renwspy-client is a fork of [anzz1/openspy-client](https://github.com/anzz1/openspy-client) with the target changed from openspy.net to renwspy.com.
+- **[OpenSpy](https://github.com/openspy)** ([openspy-core](https://github.com/openspy/openspy-core), [openspy-web-backend](https://github.com/openspy/openspy-web-backend), [natneg-helper](https://github.com/openspy/natneg-helper)) kept GameSpy games online for years; openspy-client was written as part of that project, and the [renwspy](https://github.com/dead-game-entrepreneurs/renwspy) server is a port of it.

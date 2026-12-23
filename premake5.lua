@@ -1,4 +1,4 @@
-workspace "openspy-client"
+workspace "renwspy-client"
   configurations { "Release" }
   platforms { "Win32", "x64" }
   location "build"
@@ -29,7 +29,7 @@ workspace "openspy-client"
     architecture "x64"
     linkoptions { "/HIGHENTROPYVA:NO" }
 
-project "openspy-client"
+project "renwspy-client"
   kind "SharedLib"
   language "C"
   targetextension ".dll"
@@ -37,9 +37,9 @@ project "openspy-client"
   files { "dllmain.c", "include/*.h", "iathook/iathook.h" }
   entrypoint "DllMain"
   filter "platforms:Win32"
-    targetname "openspy.x86"
+    targetname "renwspy.x86"
   filter "platforms:x64"
-    targetname "openspy.x64"
+    targetname "renwspy.x64"
 
 if _ACTION and _ACTION >= "vs2010" then
   require "vstudio"

@@ -1,8 +1,10 @@
 // dllmain.c
 
 /*
- * OpenSpy Client
- * https://github.com/anzz1/openspy-client
+ * renwspy-client
+ * https://github.com/dead-game-entrepreneurs/renwspy-client
+ *
+ * Fork of OpenSpy Client by anzz1: https://github.com/anzz1/openspy-client
  *
  */
 

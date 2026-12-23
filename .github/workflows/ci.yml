@@ -17,7 +17,7 @@ permissions:
   contents: write # create releases
 
 env:
-  SOLUTION_FILE_PATH: ./build/openspy-client.sln
+  SOLUTION_FILE_PATH: ./build/renwspy-client.sln
   BUILD_CONFIGURATION: Release
   BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
 
@@ -54,7 +54,7 @@ jobs:
     - name: Upload build artifact
       uses: actions/upload-artifact@v4
       with:
-        name: openspy-${{ github.sha }}
+        name: renwspy-${{ github.sha }}
         path: bin/*.dll
         if-no-files-found: error
 
@@ -62,7 +62,7 @@ jobs:
       id: pack_artifacts
       if: ${{ github.event.inputs.create_release == 'true' }}
       run: |
-        7z a openspy.zip .\bin\*.dll
+        7z a renwspy.zip .\bin\*.dll
 
     - name: Create release
       id: create_release
@@ -81,7 +81,7 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         upload_url: ${{ steps.create_release.outputs.upload_url }} 
-        asset_path: .\openspy.zip
-        asset_name: openspy.zip
+        asset_path: .\renwspy.zip
+        asset_name: renwspy.zip
         asset_content_type: application/zip
 
