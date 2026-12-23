@@ -9,9 +9,10 @@ __forceinline static void thug2_hook_gs() {
   BYTE* ptr = 0;
   ULONG_PTR addr = (ULONG_PTR)GetModuleHandleA(0);
   BYTE search[] = "www.thug2online.com/";
+  // Both motd.dat and testmotd.dat follow, so 26 bytes fit (renwspy docs/games/thps6pc).
   while (ptr = find_pattern_mem(addr, search, search + 19, FALSE)) {
-    write_mem(ptr, "thmods.com/motd.dat", 20);
-    addr = (ULONG_PTR)ptr+20;
+    write_mem(ptr, "motd.renwspy.com/motd.dat", 26);
+    addr = (ULONG_PTR)ptr+26;
   }
 }
 
